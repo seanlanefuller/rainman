@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rain Man — Toothpick Counter</title>
+    <meta name="description" content="A fun memory and estimation game inspired by Rain Man. Count the scattered toothpicks!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <h1>Rain Man</h1>
+            <p class="description">Inspired by Rain Man (1988). Practice your estimation skills!</p>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="feedback-overlay" class="hidden"></div>
+        </div>
+
+        <div class="controls-area">
+            <div class="input-group">
+                <label for="guess-input">How many toothpicks?</label>
+                <div class="input-row">
+                    <input type="number" id="guess-input" placeholder="0" min="0">
+                    <button id="submit-btn" class="btn primary">Submit Guess</button>
+                    <button id="scatter-btn" class="btn secondary">New Scatter</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <label for="difficulty-slider">Difficulty (Max: <span id="difficulty-value">50</span>)</label>
+                <input type="range" id="difficulty-slider" min="5" max="500" value="50">
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Correct</span>
+                <span class="stat-value" id="stat-correct">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Incorrect</span>
+                <span class="stat-value" id="stat-incorrect">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="stat-accuracy">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
